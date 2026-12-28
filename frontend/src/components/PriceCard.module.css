@@ -1,0 +1,147 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "body"
+    "price";
+  gap: 14px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  --press-scale: 0.985;
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  background: linear-gradient(140deg, var(--accent-soft), var(--blush-soft));
+  color: var(--accent-deep);
+  transition: transform 0.5s var(--spring);
+}
+
+.body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.price {
+  grid-area: price;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.amount {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pending {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--accent-deep);
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-areas:
+      "head price"
+      "body price";
+    gap: 16px 28px;
+    padding: 28px;
+  }
+
+  .head {
+    gap: 18px;
+  }
+
+  .badge {
+    width: 64px;
+    height: 64px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .price {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 0 0 24px;
+    border-top: none;
+    border-left: 1px dashed var(--line-strong);
+    text-align: center;
+  }
+}
+
+@media (hover: hover) {
+  .card:hover .badge {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}

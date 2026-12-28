@@ -1,0 +1,8 @@
+.page { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+.title { font-family: var(--font-serif); font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.05; }
+.list { display: flex; flex-direction: column; gap: 16px; }
+.card { padding: 20px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.card h2 { font-family: var(--font-serif); }
+.price { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; }
+.items { line-height: 1.8; }
+.buy { display: inline-block; padding: 15px 22px; border-radius: 16px; background: var(--accent-deep); color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
