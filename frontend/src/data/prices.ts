@@ -7,6 +7,7 @@ export type Service = {
   duration: string;
   format: string;
   description: string;
+  perks: string[];
   /** Price in tenge. `null` shows "Цена уточняется". */
   price: number | null;
   priceRub: number;
@@ -18,6 +19,12 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "single",
+    perks: [
+      "Спокойный разговор в вашем темпе, без оценок и давления",
+      "Можно подключиться из дома, где вам уютно",
+      "Всё внимание вашему запросу",
+      "Конфиденциально",
+    ],
     title: "Разовая терапия",
     icon: "lotus",
     duration: "60 минут",
@@ -30,6 +37,12 @@ export const services: Service[] = [
   },
   {
     id: "package-3",
+    perks: [
+      "Есть время разобраться в запросе без спешки",
+      "Понятная последовательность: от встречи к встрече",
+      "Поддержка между шагами изменений",
+      "Удобный старт, если 5 встреч пока много",
+    ],
     title: "Пакет терапии",
     icon: "layers",
     duration: "3 встречи по 60 минут",
@@ -42,6 +55,12 @@ export const services: Service[] = [
   },
   {
     id: "package",
+    perks: [
+      "Глубокая и последовательная работа",
+      "Возможность вернуться к важным темам и закрепить результат",
+      "Привычная, доверительная атмосфера",
+      "Регулярное время только для себя",
+    ],
     title: "Пакет терапии",
     icon: "layers",
     duration: "5 встреч по 60 минут",
@@ -54,6 +73,12 @@ export const services: Service[] = [
   },
   {
     id: "meditation",
+    perks: [
+      "Помогает выдохнуть и расслабиться",
+      "Не нужен опыт",
+      "Достаточно тихого места и наушников",
+      "Бережный формат без напряжения",
+    ],
     title: "Медитация",
     icon: "moon",
     duration: "40 минут",

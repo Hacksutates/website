@@ -16,9 +16,17 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className={styles.page}>
       <Link href="/shop">← Все практики</Link>
       <h1 className={styles.title}>{product.title}</h1>
+      <p className={styles.text}>{product.description}</p>
+      <h2>Что входит</h2>
       <ul className={styles.items}>
         {product.items.map((item) => (
           <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <h2>Плюсы и комфорт</h2>
+      <ul className={styles.items}>
+        {product.perks.map((perk) => (
+          <li key={perk}>{perk}</li>
         ))}
       </ul>
       <p className={styles.price}>{product.price}</p>

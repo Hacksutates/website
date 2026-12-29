@@ -1,0 +1,568 @@
+diff --git a/frontend/src/app/globals.css b/frontend/src/app/globals.css
+index 6e75e81..3f838b2 100644
+--- a/frontend/src/app/globals.css
++++ b/frontend/src/app/globals.css
+@@ -1,20 +1,21 @@
+ :root {
+-  --bg: #f6f2f8;
+-  --surface: #ffffff;
+-  --ink: #2f2838;
+-  --muted: #7a7085;
+-  --accent: #8e7ab5;
+-  --accent-deep: #6f5c9a;
+-  --accent-soft: #ece6f5;
+-  --blush: #e8b4b8;
+-  --blush-soft: #f8e6e8;
+-  --line: rgba(142, 122, 181, 0.16);
+-  --line-strong: rgba(142, 122, 181, 0.3);
+-  --shadow-sm: 0 1px 2px rgba(47, 40, 56, 0.04), 0 6px 18px -8px rgba(111, 92, 154, 0.22);
+-  --shadow-lg: 0 2px 4px rgba(47, 40, 56, 0.04), 0 18px 36px -14px rgba(111, 92, 154, 0.38);
++  --bg: #0b2a1f;
++  --surface: #123a2b;
++  --ink: #f7f1df;
++  --muted: #b9cbbd;
++  --accent: #d9b45b;
++  --accent-deep: #edd08a;
++  --accent-soft: #1d4d39;
++  --blush: #f3dc9c;
++  --blush-soft: #2a5a40;
++  --on-gold: #15281c;
++  --line: rgba(217, 180, 91, 0.24);
++  --line-strong: rgba(217, 180, 91, 0.5);
++  --shadow-sm: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
++  --shadow-lg: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+-  --ripple: rgba(232, 180, 184, 0.35);
+-  color-scheme: light;
++  --ripple: rgba(243, 220, 156, 0.25);
++  color-scheme: dark;
+ }
+ 
+ * {
+@@ -52,7 +53,7 @@ body::before {
+   height: 420px;
+   top: -140px;
+   right: -120px;
+-  background: rgba(232, 180, 184, 0.45);
++  background: rgba(217, 180, 91, 0.22);
+ }
+ 
+ body::after {
+@@ -60,7 +61,7 @@ body::after {
+   height: 480px;
+   bottom: -200px;
+   left: -160px;
+-  background: rgba(142, 122, 181, 0.28);
++  background: rgba(46, 139, 87, 0.3);
+ }
+ 
+ a {
+diff --git a/frontend/src/app/icon.svg b/frontend/src/app/icon.svg
+index 4969b19..9520d0f 100644
+--- a/frontend/src/app/icon.svg
++++ b/frontend/src/app/icon.svg
+@@ -1,10 +1,10 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+   <defs>
+     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+-      <stop offset="0" stop-color="#e8b4b8"/>
+-      <stop offset="1" stop-color="#8e7ab5"/>
++      <stop offset="0" stop-color="#f3dc9c"/>
++      <stop offset="1" stop-color="#d9b45b"/>
+     </linearGradient>
+   </defs>
+   <circle cx="32" cy="32" r="32" fill="url(#g)"/>
+-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fff">ТИ</text>
++  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#15281c">ТИ</text>
+ </svg>
+diff --git a/frontend/src/app/layout.tsx b/frontend/src/app/layout.tsx
+index 1733c96..87fb40c 100644
+--- a/frontend/src/app/layout.tsx
++++ b/frontend/src/app/layout.tsx
+@@ -24,7 +24,7 @@ export const metadata: Metadata = {
+ };
+ 
+ export const viewport: Viewport = {
+-  themeColor: "#f6f2f8",
++  themeColor: "#0b2a1f",
+ };
+ 
+ export default function RootLayout({ children }: LayoutProps<"/">) {
+diff --git a/frontend/src/app/page.module.css b/frontend/src/app/page.module.css
+index 9f57a33..c8a69d2 100644
+--- a/frontend/src/app/page.module.css
++++ b/frontend/src/app/page.module.css
+@@ -25,7 +25,7 @@
+   margin-bottom: 20px;
+   border-radius: 50%;
+   background: linear-gradient(140deg, var(--blush) 0%, var(--accent) 100%);
+-  color: #fff;
++  color: var(--on-gold);
+   font-family: var(--font-serif);
+   font-size: 2.6rem;
+   font-weight: 600;
+diff --git a/frontend/src/app/prices/[id]/page.tsx b/frontend/src/app/prices/[id]/page.tsx
+new file mode 100644
+index 0000000..acd2052
+--- /dev/null
++++ b/frontend/src/app/prices/[id]/page.tsx
+@@ -0,0 +1,51 @@
++import type { Metadata } from "next";
++import Link from "next/link";
++import { notFound } from "next/navigation";
++import { formatPrice, services } from "@/data/prices";
++import styles from "../../shop/shop.module.css";
++
++type Props = { params: Promise<{ id: string }> };
++
++export function generateStaticParams() {
++  return services.map(({ id }) => ({ id }));
++}
++
++export async function generateMetadata({ params }: Props): Promise<Metadata> {
++  const { id } = await params;
++  return { title: services.find((s) => s.id === id)?.title };
++}
++
++export default async function ServicePage({ params }: Props) {
++  const { id } = await params;
++  const service = services.find((s) => s.id === id);
++  if (!service) notFound();
++
++  const price = `${formatPrice(service.price!)} / ${formatPrice(service.priceRub, "₽")}`;
++  const message = `Здравствуйте! Хочу записаться: «${service.title}», ${service.duration} (${price}).`;
++
++  return (
++    <main className={styles.page}>
++      <Link href="/prices">← Все услуги</Link>
++      <h1 className={styles.title}>{service.title}</h1>
++      <p>
++        {service.duration}, {service.format.toLowerCase()}
++      </p>
++      <p className={styles.text}>{service.description}</p>
++      <h2>Плюсы и комфорт</h2>
++      <ul className={styles.items}>
++        {service.perks.map((perk) => (
++          <li key={perk}>{perk}</li>
++        ))}
++      </ul>
++      <p className={styles.price}>{price}</p>
++      <a
++        className={styles.buy}
++        href={`https://wa.me/77473838726?text=${encodeURIComponent(message)}`}
++        target="_blank"
++        rel="noopener noreferrer"
++      >
++        Связаться с менеджером
++      </a>
++    </main>
++  );
++}
+diff --git a/frontend/src/app/shop/[id]/page.tsx b/frontend/src/app/shop/[id]/page.tsx
+index 6154979..7c2b717 100644
+--- a/frontend/src/app/shop/[id]/page.tsx
++++ b/frontend/src/app/shop/[id]/page.tsx
+@@ -16,12 +16,19 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
+     <main className={styles.page}>
+       <Link href="/shop">← Все практики</Link>
+       <h1 className={styles.title}>{product.title}</h1>
+-      {product.note && <p>{product.note}</p>}
++      <p className={styles.text}>{product.description}</p>
++      <h2>Что входит</h2>
+       <ul className={styles.items}>
+         {product.items.map((item) => (
+           <li key={item}>{item}</li>
+         ))}
+       </ul>
++      <h2>Плюсы и комфорт</h2>
++      <ul className={styles.items}>
++        {product.perks.map((perk) => (
++          <li key={perk}>{perk}</li>
++        ))}
++      </ul>
+       <p className={styles.price}>{product.price}</p>
+       <a
+         className={styles.buy}
+diff --git a/frontend/src/app/shop/page.tsx b/frontend/src/app/shop/page.tsx
+index 178562a..50ed6ed 100644
+--- a/frontend/src/app/shop/page.tsx
++++ b/frontend/src/app/shop/page.tsx
+@@ -14,12 +14,17 @@ export default function ShopPage() {
+         {products.map((p) => (
+           <article key={p.id} className={styles.card}>
+             <h2>{p.title}</h2>
+-            {p.note && <p>{p.note}</p>}
++            <p className={styles.text}>{p.description}</p>
+             <ol className={styles.items}>
+               {p.items.map((item) => (
+                 <li key={item}>{item}</li>
+               ))}
+             </ol>
++            <ul className={styles.items}>
++              {p.perks.map((perk) => (
++                <li key={perk}>{perk}</li>
++              ))}
++            </ul>
+             <p className={styles.price}>{p.price}</p>
+             <Link href={`/shop/${p.id}`} className={`pressable ${styles.buy}`}>
+               Подробнее и купить
+diff --git a/frontend/src/app/shop/shop.module.css b/frontend/src/app/shop/shop.module.css
+index 2764d66..4cc3bcd 100644
+--- a/frontend/src/app/shop/shop.module.css
++++ b/frontend/src/app/shop/shop.module.css
+@@ -5,4 +5,5 @@
+ .card h2 { font-family: var(--font-serif); }
+ .price { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; }
+ .items { line-height: 1.8; }
+-.buy { display: inline-block; padding: 15px 22px; border-radius: 16px; background: var(--accent-deep); color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
++.buy { display: inline-block; padding: 15px 22px; border-radius: 16px; background: var(--accent-deep); color: var(--on-gold); font-weight: 600; text-align: center; text-decoration: none; }
++.text { color: var(--muted); line-height: 1.6; }
+diff --git a/frontend/src/components/Benefits.module.css b/frontend/src/components/Benefits.module.css
+index eac052a..0b9eedf 100644
+--- a/frontend/src/components/Benefits.module.css
++++ b/frontend/src/components/Benefits.module.css
+@@ -18,7 +18,7 @@
+   hyphens: auto;
+   overflow-wrap: anywhere;
+   border-radius: 18px;
+-  background: rgba(255, 255, 255, 0.6);
++  background: var(--surface);
+   border: 1px solid var(--line);
+   font-size: 0.82rem;
+   font-weight: 500;
+diff --git a/frontend/src/components/LinkButton.module.css b/frontend/src/components/LinkButton.module.css
+index 8fae8da..5bb45e6 100644
+--- a/frontend/src/components/LinkButton.module.css
++++ b/frontend/src/components/LinkButton.module.css
+@@ -59,22 +59,22 @@
+ .primary {
+   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+   border-color: transparent;
+-  color: #fff;
+-  box-shadow: 0 10px 28px -10px rgba(111, 92, 154, 0.7);
++  color: var(--on-gold);
++  box-shadow: 0 10px 28px -10px rgba(217, 180, 91, 0.55);
+   --ripple: rgba(255, 255, 255, 0.35);
+ }
+ 
+ .primary .icon {
+-  background: rgba(255, 255, 255, 0.18);
+-  color: #fff;
++  background: rgba(21, 40, 28, 0.12);
++  color: var(--on-gold);
+ }
+ 
+ .primary .hint {
+-  color: rgba(255, 255, 255, 0.78);
++  color: rgba(21, 40, 28, 0.8);
+ }
+ 
+ .primary .arrow {
+-  color: #fff;
++  color: var(--on-gold);
+   opacity: 0.9;
+ }
+ 
+diff --git a/frontend/src/components/PriceCard.module.css b/frontend/src/components/PriceCard.module.css
+index ad03a0e..6844380 100644
+--- a/frontend/src/components/PriceCard.module.css
++++ b/frontend/src/components/PriceCard.module.css
+@@ -77,6 +77,7 @@
+ .price {
+   grid-area: price;
+   display: flex;
++  flex-wrap: wrap;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 12px;
+@@ -93,6 +94,12 @@
+   white-space: nowrap;
+ }
+ 
++.rub {
++  font-weight: 600;
++  color: var(--accent-deep);
++  white-space: nowrap;
++}
++
+ .pending {
+   font-family: var(--font-serif);
+   font-style: italic;
+@@ -145,3 +152,17 @@
+     transform: rotate(-6deg) scale(1.08);
+   }
+ }
++
++.card {
++  color: var(--ink);
++  text-decoration: none;
++}
++
++.more {
++  display: inline-block;
++  margin-top: 14px;
++  color: var(--accent);
++  font-weight: 600;
++  text-decoration: underline;
++  text-underline-offset: 4px;
++}
+diff --git a/frontend/src/components/PriceCard.tsx b/frontend/src/components/PriceCard.tsx
+index 2a6ddf1..d43c039 100644
+--- a/frontend/src/components/PriceCard.tsx
++++ b/frontend/src/components/PriceCard.tsx
+@@ -1,11 +1,12 @@
++import Link from "next/link";
+ import { formatPrice, type Service } from "@/data/prices";
+ import { Icon } from "./Icon";
+ import { Ripple } from "./Ripple";
+ import styles from "./PriceCard.module.css";
+ 
+-export function PriceCard({ title, icon, duration, format, description, price, priceNote }: Service) {
++export function PriceCard({ id, title, icon, duration, format, description, price, priceRub, priceNote }: Service) {
+   return (
+-    <article className={`pressable ${styles.card}`}>
++    <Link href={`/prices/${id}`} className={`pressable ${styles.card}`}>
+       <Ripple />
+       <div className={styles.head}>
+         <div className={styles.badge}>
+@@ -26,6 +27,7 @@ export function PriceCard({ title, icon, duration, format, description, price, p
+           </li>
+         </ul>
+         <p className={styles.description}>{description}</p>
++        <span className={styles.more}>Подробнее и записаться</span>
+       </div>
+ 
+       <div className={styles.price}>
+@@ -34,8 +36,9 @@ export function PriceCard({ title, icon, duration, format, description, price, p
+         ) : (
+           <span className={styles.amount}>{formatPrice(price)}</span>
+         )}
++        <span className={styles.rub}>{formatPrice(priceRub, "₽")}</span>
+         {priceNote && <span className={styles.note}>{priceNote}</span>}
+       </div>
+-    </article>
++    </Link>
+   );
+ }
+diff --git a/frontend/src/data/links.ts b/frontend/src/data/links.ts
+index 4cc6bb6..5324298 100644
+--- a/frontend/src/data/links.ts
++++ b/frontend/src/data/links.ts
+@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icon";
+ 
+ // Placeholder texts, change them here and both pages update.
+ export const profile = {
+-  name: "Татьяна Истаева",
++  name: "Татьяна Истаевна",
+   initials: "ТИ",
+   role: "Психолог",
+   tagline: "Больше понимания. Больше опоры. Больше себя.",
+diff --git a/frontend/src/data/prices.ts b/frontend/src/data/prices.ts
+index ce0114a..f5119e9 100644
+--- a/frontend/src/data/prices.ts
++++ b/frontend/src/data/prices.ts
+@@ -7,45 +7,86 @@ export type Service = {
+   duration: string;
+   format: string;
+   description: string;
++  perks: string[];
+   /** Price in tenge. `null` shows "Цена уточняется". */
+   price: number | null;
++  priceRub: number;
+   /** Small text under the price, e.g. "за 5 встреч". */
+   priceNote?: string;
+ };
+ 
+-// TODO: set real durations and prices.
++// TODO: check durations.
+ export const services: Service[] = [
+   {
+     id: "single",
++    perks: [
++      "Спокойный разговор в вашем темпе, без оценок и давления",
++      "Можно подключиться из дома, где вам уютно",
++      "Всё внимание вашему запросу",
++      "Конфиденциально",
++    ],
+     title: "Разовая терапия",
+     icon: "lotus",
+     duration: "60 минут",
+     format: "Онлайн",
+     description:
+       "Глубокая работа с вашим запросом: чувства, телесные реакции, внутренние конфликты и повторяющиеся сценарии. Чтобы не только понять происходящее, но и начать его менять.",
+-    price: null,
++    price: 25000,
++    priceRub: 5000,
+     priceNote: "за встречу",
+   },
++  {
++    id: "package-3",
++    perks: [
++      "Есть время разобраться в запросе без спешки",
++      "Понятная последовательность: от встречи к встрече",
++      "Поддержка между шагами изменений",
++      "Удобный старт, если 5 встреч пока много",
++    ],
++    title: "Пакет терапии",
++    icon: "layers",
++    duration: "3 встречи по 60 минут",
++    format: "Онлайн",
++    description:
++      "Короткий курс из трёх встреч, чтобы последовательно разобрать запрос и закрепить первые изменения.",
++    price: 75000,
++    priceRub: 15000,
++    priceNote: "за пакет",
++  },
+   {
+     id: "package",
++    perks: [
++      "Глубокая и последовательная работа",
++      "Возможность вернуться к важным темам и закрепить результат",
++      "Привычная, доверительная атмосфера",
++      "Регулярное время только для себя",
++    ],
+     title: "Пакет терапии",
+     icon: "layers",
+     duration: "5 встреч по 60 минут",
+     format: "Онлайн",
+     description:
+       "Для тех, кто готов к регулярной и более глубокой работе. Серия встреч помогает идти последовательно и закреплять изменения.",
+-    price: null,
++    price: 125000,
++    priceRub: 25000,
+     priceNote: "за пакет",
+   },
+   {
+     id: "meditation",
++    perks: [
++      "Помогает выдохнуть и расслабиться",
++      "Не нужен опыт",
++      "Достаточно тихого места и наушников",
++      "Бережный формат без напряжения",
++    ],
+     title: "Медитация",
+     icon: "moon",
+     duration: "40 минут",
+     format: "Онлайн",
+     description:
+       "Мягкая практика, которая помогает замедлиться, вернуться в тело и восстановить внутреннюю опору. Подходит и тем, кто пробует впервые.",
+-    price: null,
++    price: 25000,
++    priceRub: 5000,
+     priceNote: "за практику",
+   },
+ ];
+@@ -57,6 +98,6 @@ export const benefits: { icon: IconName; title: string }[] = [
+   { icon: "cap", title: "Современные методы" },
+ ];
+ 
+-export function formatPrice(price: number) {
+-  return `${new Intl.NumberFormat("ru-RU").format(price)} ₸`;
++export function formatPrice(price: number, currency = "₸") {
++  return `${new Intl.NumberFormat("ru-RU").format(price)} ${currency}`;
+ }
+diff --git a/frontend/src/data/products.ts b/frontend/src/data/products.ts
+index 300795d..0c2ef37 100644
+--- a/frontend/src/data/products.ts
++++ b/frontend/src/data/products.ts
+@@ -2,13 +2,21 @@ export type Product = {
+   id: string;
+   title: string;
+   price: string;
+-  note?: string;
+   items: string[];
++  description: string;
++  perks: string[];
+ };
+ 
+ export const products: Product[] = [
+   {
+     "id": "10-tehnik",
++    "description": "Набор техник о семье, самоценности, деньгах и реализации. Для тех, кто хочет мягко разобраться в себе и найти внутреннюю опору.",
++    "perks": [
++      "Проходите в комфортном для вас темпе",
++      "Можно заниматься дома, в уютной обстановке",
++      "Разные сферы жизни в одном наборе",
++      "К любой технике можно вернуться снова",
++    ],
+     "title": "10 техник",
+     "price": "55 000 ₸ / 11 000 ₽",
+     "items": [
+@@ -26,6 +34,13 @@ export const products: Product[] = [
+   },
+   {
+     "id": "yarmarka",
++    "description": "Праздничный набор техник, медитаций, лекций и вебинара о сепарации, детских переживаниях, деньгах и женском ресурсе.",
++    "perks": [
++      "Проходите в комфортном для вас темпе",
++      "Можно заниматься дома, в уютной обстановке",
++      "Разные форматы: практика, медитация, теория",
++      "Темы о родителях, безопасности и ценности себя",
++    ],
+     "title": "Новогодняя ярмарка",
+     "price": "55 000 ₸ / 11 000 ₽",
+     "items": [
+@@ -43,6 +58,13 @@ export const products: Product[] = [
+   },
+   {
+     "id": "meditacii",
++    "description": "Медитации и техники для спокойствия, уверенности и контакта с собой.",
++    "perks": [
++      "Проходите в комфортном для вас темпе",
++      "Можно заниматься дома, в уютной обстановке",
++      "Помогают замедлиться и отдохнуть",
++      "Удобно включить в свой вечерний или утренний ритуал",
++    ],
+     "title": "Медитации и техники",
+     "price": "55 000 ₸ / 11 000 ₽",
+     "items": [
+@@ -60,33 +82,24 @@ export const products: Product[] = [
+   },
+   {
+     "id": "ochishchenie",
+-    "title": "Глубокое очищение себя. Новая и настоящая Я!",
+-    "price": "15 500 ₽",
+-    "note": "Доступ на 2 года",
++    "description": "Программа для бережной работы с прошлыми переживаниями, самооценкой и внутренним ресурсом. Чтобы почувствовать себя целостнее и встать на своё место.",
++    "perks": [
++      "Проходите в комфортном для вас темпе",
++      "Можно заниматься дома, в уютной обстановке",
++      "Техники, подкасты и медитация дополняют друг друга",
++      "Шаг за шагом, без спешки",
++    ],
++    "title": "Новая и настоящая Я!",
++    "price": "55 000 ₸ / 11 000 ₽",
+     "items": [
+       "Техника «Чистка от травм»",
+-      "Техника «Мои истинные цели»",
+-      "Техника «Как очистить и наполнить себя?»",
+-      "Подкаст «Очищение психики от закрытых детских травм»",
+-      "Техника «Проработка закрытых и неочевидных детско-родительских травм!»",
+-      "Медитация: очищение и наполнение",
+-      "Подкаст: притягательность и манкость"
+-    ]
+-  },
+-  {
+-    "id": "zhertva-spasatel-palach",
+-    "title": "Жертва. Спасатель. Палач",
+-    "price": "15 500 ₽",
+-    "note": "Доступ на 2 года. Вебинар 2 ч 47 мин, одна техника",
+-    "items": [
+-      "Откуда берутся эти роли?",
+-      "Основные чувства в каждой роли",
+-      "Основные мысли в каждой роли",
+-      "Реакции в теле",
+-      "Потеря контакта с собой",
+-      "Как человек просит о помощи",
+-      "Как распределяются роли",
+-      "Упражнения на напряжение в отношениях"
++      "Техника «На встречу к целям»",
++      "Техника «Ресурс и наполнение»",
++      "Подкаст «Проработка детских травм»",
++      "Техника «Очищение всех видов травм»",
++      "Медитация: «Очищение и наполнение»",
++      "Подкаст: «Высокая самооценка. Целостность»",
++      "Техника: «Встать на свое место»"
+     ]
+   }
+ ];

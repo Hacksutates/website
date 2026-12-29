@@ -1,11 +1,12 @@
+import Link from "next/link";
 import { formatPrice, type Service } from "@/data/prices";
 import { Icon } from "./Icon";
 import { Ripple } from "./Ripple";
 import styles from "./PriceCard.module.css";
 
-export function PriceCard({ title, icon, duration, format, description, price, priceRub, priceNote }: Service) {
+export function PriceCard({ id, title, icon, duration, format, description, price, priceRub, priceNote }: Service) {
   return (
-    <article className={`pressable ${styles.card}`}>
+    <Link href={`/prices/${id}`} className={`pressable ${styles.card}`}>
       <Ripple />
       <div className={styles.head}>
         <div className={styles.badge}>
@@ -26,6 +27,7 @@ export function PriceCard({ title, icon, duration, format, description, price, p
           </li>
         </ul>
         <p className={styles.description}>{description}</p>
+        <span className={styles.more}>Подробнее и записаться</span>
       </div>
 
       <div className={styles.price}>
@@ -37,6 +39,6 @@ export function PriceCard({ title, icon, duration, format, description, price, p
         <span className={styles.rub}>{formatPrice(priceRub, "₽")}</span>
         {priceNote && <span className={styles.note}>{priceNote}</span>}
       </div>
-    </article>
+    </Link>
   );
 }
