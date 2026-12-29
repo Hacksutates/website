@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icon";
 
 // Placeholder texts, change them here and both pages update.
 export const profile = {
-  name: "Татьяна Истаева",
+  name: "Татьяна Истаевна",
   initials: "ТИ",
   role: "Психолог",
   tagline: "Больше понимания. Больше опоры. Больше себя.",

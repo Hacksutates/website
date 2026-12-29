@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 import { Ripple } from "./Ripple";
 import styles from "./PriceCard.module.css";
 
-export function PriceCard({ title, icon, duration, format, description, price, priceNote }: Service) {
+export function PriceCard({ title, icon, duration, format, description, price, priceRub, priceNote }: Service) {
   return (
     <article className={`pressable ${styles.card}`}>
       <Ripple />
@@ -34,6 +34,7 @@ export function PriceCard({ title, icon, duration, format, description, price, p
         ) : (
           <span className={styles.amount}>{formatPrice(price)}</span>
         )}
+        <span className={styles.rub}>{formatPrice(priceRub, "₽")}</span>
         {priceNote && <span className={styles.note}>{priceNote}</span>}
       </div>
     </article>

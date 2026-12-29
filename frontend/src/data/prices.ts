@@ -9,11 +9,12 @@ export type Service = {
   description: string;
   /** Price in tenge. `null` shows "Цена уточняется". */
   price: number | null;
+  priceRub: number;
   /** Small text under the price, e.g. "за 5 встреч". */
   priceNote?: string;
 };
 
-// TODO: set real durations and prices.
+// TODO: check durations.
 export const services: Service[] = [
   {
     id: "single",
@@ -23,8 +24,21 @@ export const services: Service[] = [
     format: "Онлайн",
     description:
       "Глубокая работа с вашим запросом: чувства, телесные реакции, внутренние конфликты и повторяющиеся сценарии. Чтобы не только понять происходящее, но и начать его менять.",
-    price: null,
+    price: 25000,
+    priceRub: 5000,
     priceNote: "за встречу",
+  },
+  {
+    id: "package-3",
+    title: "Пакет терапии",
+    icon: "layers",
+    duration: "3 встречи по 60 минут",
+    format: "Онлайн",
+    description:
+      "Короткий курс из трёх встреч, чтобы последовательно разобрать запрос и закрепить первые изменения.",
+    price: 75000,
+    priceRub: 15000,
+    priceNote: "за пакет",
   },
   {
     id: "package",
@@ -34,7 +48,8 @@ export const services: Service[] = [
     format: "Онлайн",
     description:
       "Для тех, кто готов к регулярной и более глубокой работе. Серия встреч помогает идти последовательно и закреплять изменения.",
-    price: null,
+    price: 125000,
+    priceRub: 25000,
     priceNote: "за пакет",
   },
   {
@@ -45,7 +60,8 @@ export const services: Service[] = [
     format: "Онлайн",
     description:
       "Мягкая практика, которая помогает замедлиться, вернуться в тело и восстановить внутреннюю опору. Подходит и тем, кто пробует впервые.",
-    price: null,
+    price: 25000,
+    priceRub: 5000,
     priceNote: "за практику",
   },
 ];
@@ -57,6 +73,6 @@ export const benefits: { icon: IconName; title: string }[] = [
   { icon: "cap", title: "Современные методы" },
 ];
 
-export function formatPrice(price: number) {
-  return `${new Intl.NumberFormat("ru-RU").format(price)} ₸`;
+export function formatPrice(price: number, currency = "₸") {
+  return `${new Intl.NumberFormat("ru-RU").format(price)} ${currency}`;
 }

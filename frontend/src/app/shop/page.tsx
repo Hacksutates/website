@@ -14,7 +14,6 @@ export default function ShopPage() {
         {products.map((p) => (
           <article key={p.id} className={styles.card}>
             <h2>{p.title}</h2>
-            {p.note && <p>{p.note}</p>}
             <ol className={styles.items}>
               {p.items.map((item) => (
                 <li key={item}>{item}</li>

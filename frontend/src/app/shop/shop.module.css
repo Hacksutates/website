@@ -5,4 +5,4 @@
 .card h2 { font-family: var(--font-serif); }
 .price { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; }
 .items { line-height: 1.8; }
-.buy { display: inline-block; padding: 15px 22px; border-radius: 16px; background: var(--accent-deep); color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+.buy { display: inline-block; padding: 15px 22px; border-radius: 16px; background: var(--accent-deep); color: var(--on-gold); font-weight: 600; text-align: center; text-decoration: none; }
