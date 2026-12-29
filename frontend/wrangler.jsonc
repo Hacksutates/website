@@ -12,7 +12,7 @@
     {
       // Self-reference binding, must match "name" above
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "psychologist-site"
+      "service": "website"
     }
   ]
 }
